@@ -26,6 +26,7 @@ import java.util.Arrays;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import com.github.sevntu.checkstyle.internal.CheckUtil;
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
@@ -125,13 +126,8 @@ public class UniformEnumConstantNameCheckTest extends AbstractModuleTestSupport 
             fail("exception expected");
         }
         catch (CheckstyleException exc) {
-            final String messagePrefix = "cannot initialize module"
-                    + " com.puppycrawl.tools.checkstyle.TreeWalker -"
-                    + " cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.naming.UniformEnumConstantNameCheck -"
-                    + " Cannot set property 'formats' to '\\'";
-            Assertions.assertTrue(exc.getMessage().startsWith(messagePrefix),
-                "Exception's message does not start with: " + messagePrefix);
+            CheckUtil.assertModuleConfigurationException(exc,
+                    UniformEnumConstantNameCheck.class.getName(), "formats", "\\");
         }
     }
 

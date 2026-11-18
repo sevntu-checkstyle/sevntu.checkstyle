@@ -24,6 +24,7 @@ import static com.github.sevntu.checkstyle.checks.coding.TernaryPerExpressionCou
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import com.github.sevntu.checkstyle.internal.CheckUtil;
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
@@ -80,12 +81,9 @@ public class TernaryPerExpressionCountCheckTest extends AbstractModuleTestSuppor
             Assertions.fail();
         }
         catch (CheckstyleException exc) {
-            final String errorMsg = exc.getMessage();
-            final String expectedMessage = "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.TernaryPerExpressionCountCheck -"
-                    + " Cannot set property 'maxTernaryPerExpressionCount' to '-1'";
-            Assertions.assertTrue(errorMsg.contains(expectedMessage),
-                "Expected error message is missing: " + expectedMessage);
+            CheckUtil.assertModuleConfigurationException(exc,
+                    TernaryPerExpressionCountCheck.class.getName(),
+                    "maxTernaryPerExpressionCount", "-1");
         }
     }
 

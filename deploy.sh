@@ -76,7 +76,13 @@ deployEclipse()
         #read version
         #mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=$version \
         #-f eclipse-pom.xml
-        mvn -e --no-transfer-progress clean install -f eclipse-pom.xml -Plocal-deploy
+        if [ -z "${ECLIPSECS_P2_REPO_URL:-}" ]; then
+          echo "ECLIPSECS_P2_REPO_URL is required (file: URL to a built eclipse-cs update site)."
+          echo "Example: export ECLIPSECS_P2_REPO_URL=\"file:\$(cd ../eclipse-cs && pwd)/net.sf.eclipsecs-updatesite/target/repository\""
+          exit 1
+        fi
+        mvn -e --no-transfer-progress clean install -f eclipse-pom.xml -Plocal-deploy \
+          -Declipsecs.p2repo.url="$ECLIPSECS_P2_REPO_URL"
         if [ "$?" != "0" ]
         then
             echo "build for eclipse-pom.xml."
