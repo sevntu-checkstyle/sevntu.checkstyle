@@ -112,11 +112,4 @@ public class InputLogicConditionNeedOptimizationCheck2 {
         if (getValue() && (a)) {
         }
     }
-
-    String typeGuardAfterParenthesizedPatternWithMethodCall(Object o) {
-        return switch (o) {
-            case (String s) && s.isEmpty() -> "empty";
-            default -> "any";
-        };
-    }
 }

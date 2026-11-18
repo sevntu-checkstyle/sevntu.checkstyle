@@ -30,12 +30,14 @@ import java.util.Set;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
+import org.junit.jupiter.api.Assertions;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import com.puppycrawl.tools.checkstyle.PackageNamesLoader;
+import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.utils.ModuleReflectionUtil;
 
 public final class CheckUtil {
@@ -208,6 +210,39 @@ public final class CheckUtil {
             result = null;
         }
         return result;
+    }
+
+    /**
+     * Asserts that the given exception was thrown while configuring a check with an invalid
+     * property value. Checkstyle reports the module chain in the exception message and the
+     * rejected property in the cause chain.
+     *
+     * @param exception exception thrown while configuring the check
+     * @param moduleName fully qualified name of the check that rejected the property
+     * @param propertyName name of the rejected property
+     * @param value rejected property value
+     */
+    public static void assertModuleConfigurationException(CheckstyleException exception,
+            String moduleName, String propertyName, String value) {
+        final String expectedMessage = "cannot initialize module "
+                + "com.puppycrawl.tools.checkstyle.TreeWalker - cannot initialize module "
+                + moduleName;
+        Assertions.assertEquals(expectedMessage, exception.getMessage(),
+                "Exception did not have correct error message.");
+
+        final String expectedDetail = "Cannot set property '" + propertyName + "' to '"
+                + value + "'";
+        Throwable cause = exception.getCause();
+        boolean detailFound = false;
+        while (cause != null) {
+            if (expectedDetail.equals(cause.getMessage())) {
+                detailFound = true;
+                break;
+            }
+            cause = cause.getCause();
+        }
+        Assertions.assertTrue(detailFound,
+                "Exception does not have correct error detail: " + expectedDetail);
     }
 
 }

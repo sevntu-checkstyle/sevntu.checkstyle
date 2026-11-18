@@ -22,9 +22,9 @@ package com.github.sevntu.checkstyle.checks.sizes;
 import static com.github.sevntu.checkstyle.checks.sizes.LineLengthExtendedCheck.MSG_KEY;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import com.github.sevntu.checkstyle.internal.CheckUtil;
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
@@ -96,12 +96,8 @@ public class LineLengthExtendedCheckTest extends AbstractModuleTestSupport {
             fail("exception expected");
         }
         catch (CheckstyleException exc) {
-            final String messagePrefix = "cannot initialize module"
-                    + " com.puppycrawl.tools.checkstyle.TreeWalker - cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.sizes.LineLengthExtendedCheck -"
-                    + " Cannot set property 'ignorePattern' to '['";
-            Assertions.assertTrue(exc.getMessage().startsWith(messagePrefix),
-                "Exception's message does not start with: " + messagePrefix);
+            CheckUtil.assertModuleConfigurationException(exc,
+                    LineLengthExtendedCheck.class.getName(), "ignorePattern", "[");
         }
     }
 

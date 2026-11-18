@@ -189,4 +189,14 @@ public class SimpleAccessorNameNotationCheckTest extends AbstractModuleTestSuppo
         verify(checkConfig, getPath("InputSimpleAccessorNameNotationCheckOverride.java"), expected);
     }
 
+    @Test
+    public void testCompactSourceFile() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(SimpleAccessorNameNotationCheck.class);
+        final String[] expected = {};
+        verify(checkConfig,
+                getNonCompilablePath("InputSimpleAccessorNameNotationCheckCompactSourceFile.java"),
+                expected);
+    }
+
 }

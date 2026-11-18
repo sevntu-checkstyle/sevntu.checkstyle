@@ -372,7 +372,9 @@ public class SimpleAccessorNameNotationCheck extends AbstractCheck {
      */
     private static boolean isMethodAtAnonymousClass(DetailAST methodDef) {
         final DetailAST classObjBlock = methodDef.getParent();
-        return classObjBlock.getParent().getType() == TokenTypes.LITERAL_NEW;
+        final DetailAST classObjBlockParent = classObjBlock.getParent();
+        return classObjBlockParent != null
+                && classObjBlockParent.getType() == TokenTypes.LITERAL_NEW;
     }
 
     /**

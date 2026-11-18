@@ -461,6 +461,17 @@ public class ForbidWildcardAsReturnTypeCheckTest extends AbstractModuleTestSuppo
                 expected);
     }
 
+    @Test
+    public final void testCompactSourceFile()
+            throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(ForbidWildcardAsReturnTypeCheck.class);
+
+        verify(checkConfig,
+            getNonCompilablePath("InputForbidWildcardAsReturnTypeCheckCompactSourceFile.java"),
+            CommonUtil.EMPTY_STRING_ARRAY);
+    }
+
     /**
      * Create new set of line numbers.
      *

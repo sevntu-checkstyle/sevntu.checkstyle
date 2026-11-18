@@ -119,7 +119,7 @@ public class LogicConditionNeedOptimizationCheck extends AbstractCheck {
         int parenthesis = 0;
 
         do {
-            if (node.getType() == TokenTypes.LPAREN && node.getFirstChild() == null) {
+            if (node.getFirstChild() == null && node.getType() == TokenTypes.LPAREN) {
                 parenthesis++;
             }
             else {

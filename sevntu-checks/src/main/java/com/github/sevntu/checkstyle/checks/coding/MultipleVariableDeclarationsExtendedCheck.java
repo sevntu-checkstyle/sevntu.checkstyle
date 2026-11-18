@@ -139,8 +139,11 @@ public class MultipleVariableDeclarationsExtendedCheck extends AbstractCheck {
     @Override
     public void visitToken(DetailAST ast) {
         final DetailAST token = ast;
-        final boolean inFor = ast.getParent().getType() == TokenTypes.FOR_INIT;
-        final boolean inClass = ast.getParent().getParent().getType() == TokenTypes.CLASS_DEF;
+        final DetailAST parent = ast.getParent();
+        final DetailAST grandParent = parent.getParent();
+        final boolean inFor = parent.getType() == TokenTypes.FOR_INIT;
+        final boolean inClass = grandParent != null
+                && grandParent.getType() == TokenTypes.CLASS_DEF;
 
         if (inClass) {
             work(token);

@@ -320,7 +320,7 @@ public class ForbidWildcardAsReturnTypeCheck extends AbstractCheck {
         boolean result = false;
         final DetailAST objBlock = methodDefAst.getParent();
         final DetailAST interfaceDef = objBlock.getParent();
-        if (interfaceDef.getType() == TokenTypes.INTERFACE_DEF) {
+        if (interfaceDef != null && interfaceDef.getType() == TokenTypes.INTERFACE_DEF) {
             result = true;
         }
         return result;

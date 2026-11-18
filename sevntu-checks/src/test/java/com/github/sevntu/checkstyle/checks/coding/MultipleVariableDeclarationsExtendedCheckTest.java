@@ -117,4 +117,16 @@ public class MultipleVariableDeclarationsExtendedCheckTest extends AbstractModul
                 expected);
     }
 
+    @Test
+    public void testCompactSourceFile() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(MultipleVariableDeclarationsExtendedCheck.class);
+
+        final String[] expected = {};
+        verify(checkConfig,
+                getNonCompilablePath(
+                        "InputMultipleVariableDeclarationsExtendedCheckCompactSourceFile.java"),
+                expected);
+    }
+
 }

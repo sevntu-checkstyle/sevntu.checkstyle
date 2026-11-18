@@ -36,7 +36,7 @@ workflows:
     jobs:
       - validate-with-maven-script:
           name: "eclipse-cs"
-          image-name: "cimg/openjdk:17.0.7"
+          image-name: "cimg/openjdk:21.0.6-browsers"
           command: "./.ci/validation.sh eclipse-cs"
       - validate-with-maven-script:
           name: "idea-extension"
@@ -53,7 +53,6 @@ workflows:
       - validate-with-maven-script:
           name: "checkstyle-regression"
           command: "./.ci/validation.sh checkstyle-regression"
-      # until https://github.com/sevntu-checkstyle/sevntu.checkstyle/issues/1039
-      # - validate-with-maven-script:
-      #    name: "eclipse-analysis"
-      #    command: "./.ci/validation.sh eclipse-analysis"
+      - validate-with-maven-script:
+          name: "eclipse-analysis"
+          command: "./.ci/validation.sh eclipse-analysis"

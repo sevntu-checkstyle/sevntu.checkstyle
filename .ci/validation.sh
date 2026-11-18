@@ -25,9 +25,10 @@ eclipse-cs)
   git checkout $ECLIPSECS_TAG_NAME
   mvn -e --no-transfer-progress install
   cd ../../
+  ECLIPSECS_P2_REPO="file:$(pwd)/.ci-temp/eclipse-cs/net.sf.eclipsecs-updatesite/target/repository"
   cd eclipsecs-sevntu-plugin
-  mvn -e --no-transfer-progress verify
-  mvn -e --no-transfer-progress javadoc:javadoc
+  mvn -e --no-transfer-progress verify -Declipsecs.p2repo.url="$ECLIPSECS_P2_REPO"
+  mvn -e --no-transfer-progress javadoc:javadoc -Declipsecs.p2repo.url="$ECLIPSECS_P2_REPO"
   ;;
 
 idea-extension)

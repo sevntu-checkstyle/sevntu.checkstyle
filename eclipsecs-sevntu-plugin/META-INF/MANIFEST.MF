@@ -6,7 +6,7 @@ Bundle-Version: 1.44.1
 Require-Bundle: net.sf.eclipsecs.checkstyle,
  net.sf.eclipsecs.core,
  net.sf.eclipsecs.ui
-Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Bundle-RequiredExecutionEnvironment: JavaSE-21
 Eclipse-RegisterBuddy: net.sf.eclipsecs.core
 Bundle-Vendor: https://github.com/sevntu-checkstyle
 

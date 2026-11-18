@@ -385,6 +385,18 @@ public class PublicReferenceToPrivateTypeCheckTest extends AbstractModuleTestSup
     }
 
     @Test
+    public void testCompactSourceFile()
+            throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(PublicReferenceToPrivateTypeCheck.class);
+        final String[] expected = {};
+        verify(checkConfig,
+                getNonCompilablePath(
+                        "InputPublicReferenceToPrivateTypeCheckCompactSourceFile.java"),
+                expected);
+    }
+
+    @Test
     public void testUnsupportedNode() {
         final DetailAstImpl sync = new DetailAstImpl();
         sync.setType(TokenTypes.LITERAL_SYNCHRONIZED);

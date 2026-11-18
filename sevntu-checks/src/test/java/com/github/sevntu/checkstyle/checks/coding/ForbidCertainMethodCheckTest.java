@@ -24,6 +24,7 @@ import static com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodChec
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import com.github.sevntu.checkstyle.internal.CheckUtil;
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.DetailAstImpl;
@@ -66,12 +67,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to ''",
-                    exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", "");
         }
     }
 
@@ -86,12 +83,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to '  '",
-                    exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", "  ");
         }
     }
 
@@ -106,12 +99,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to ' , '",
-                    exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", " , ");
         }
     }
 
@@ -126,12 +115,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to 'null'",
-                    exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", "null");
         }
     }
 
@@ -174,12 +159,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'methodName' to 'null'",
-                    exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "methodName", "null");
         }
     }
 
@@ -201,12 +182,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'methodName' to '[exit'",
-                    exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "methodName", "[exit");
         }
     }
 
@@ -223,12 +200,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to 'badArgCount'",
-                exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", "badArgCount");
         }
     }
 
@@ -245,12 +218,9 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to 'badStart-badEnd'",
-                exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount",
+                    "badStart-badEnd");
         }
     }
 
@@ -267,12 +237,9 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to '2, badStart-badEnd'",
-                exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount",
+                    "2, badStart-badEnd");
         }
     }
 
@@ -289,12 +256,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to ' , 1-4 '",
-                exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", " , 1-4 ");
         }
     }
 
@@ -311,12 +274,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to ' - '",
-                exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", " - ");
         }
     }
 
@@ -333,12 +292,8 @@ public class ForbidCertainMethodCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Expecting CheckstyleException");
         }
         catch (CheckstyleException exc) {
-            Assertions.assertEquals(
-                "cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker - "
-                    + "cannot initialize module"
-                    + " com.github.sevntu.checkstyle.checks.coding.ForbidCertainMethodCheck -"
-                    + " Cannot set property 'argumentCount' to '10-1'",
-                exc.getMessage(), "Exception did not have correct error message.");
+            CheckUtil.assertModuleConfigurationException(exc,
+                    ForbidCertainMethodCheck.class.getName(), "argumentCount", "10-1");
         }
     }
 
