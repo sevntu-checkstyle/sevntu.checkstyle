@@ -100,7 +100,7 @@ public class InputEitherLogOrThrowCheck
             throw new Exception();
         } catch (Exception e) { // warning
             slfLogger.error("Exception", e);
-            throw new SQLException("SQL Error", e);
+            throw new SQLException("SQL Error: " + slfLogger, e);
         }
     }
     
@@ -196,7 +196,7 @@ public class InputEitherLogOrThrowCheck
         }
         catch (Exception e) { // NO warning
             slfLogger.error("Exception", e);
-            throw new SQLException();
+            throw new SQLException("SQL Error: " + slfLogger);
         }
     }
     
@@ -239,7 +239,7 @@ public class InputEitherLogOrThrowCheck
         }
         catch (Exception e) { // warning
             e.printStackTrace();
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed: " + slfLogger, e);
         }
     }
     
@@ -292,7 +292,7 @@ public class InputEitherLogOrThrowCheck
             if (flag1 ) {
                 throw e;
             } else if(flag2) {
-                throw new RuntimeException(e);
+                throw new RuntimeException("flag2: " + flag2, e);
             } else {
                 slfLogger.debug("OK");
             }

@@ -2,7 +2,7 @@ package com.github.sevntu.checkstyle.checks.coding;
 
 public class InputAvoidHidingCauseExceptionCheck
 {
-    public Exception fakeException = new Exception();
+    public Exception storedException = new Exception();
     
     public void Simple()
     {
@@ -15,17 +15,17 @@ public class InputAvoidHidingCauseExceptionCheck
 
         catch (IndexOutOfBoundsException e) {
             //your code
-            throw new RuntimeException();  // !
+            throw new RuntimeException("Context: " + r);  // !
         }
 
         catch (IllegalStateException e) {
             //your code
-            throw new RuntimeException("Runtime Exception!"); // !
+            throw new RuntimeException("Runtime Exception! " + r); // !
         }
 
         catch (java.lang.ArithmeticException e) {
             //your code
-            throw new RuntimeException("Runtime Exception!", e);
+            throw new RuntimeException("Runtime Exception! " + r, e);
         }
 
         catch (RuntimeException e) {
@@ -52,7 +52,7 @@ public class InputAvoidHidingCauseExceptionCheck
             if (x&x | !x) {
                 while (!!!!!!!!x) {
                     for (int ee = 0 ; ee < 10; ee++)
-                    throw new RuntimeException(); // !
+                    throw new RuntimeException("Context: " + x); // !
                 }
             }
         }
@@ -62,14 +62,14 @@ public class InputAvoidHidingCauseExceptionCheck
                 x = !!!!!!!!false & !!!!!!!!true;
                 double kkk = Math.pow(5, 25555555);
                 int ee = (int) kkk;
-                throw new RuntimeException("Runtime Exception!"); // !            
+                throw new RuntimeException("Runtime Exception! " + x); // !            
             }
 
         }
         catch (java.lang.ArithmeticException e) {
             int []err = new int [50];
             if (err[51]==0) { err[999]++; }
-            throw new RuntimeException("Runtime Exception!", e);
+            throw new RuntimeException("Runtime Exception! " + x, e);
         }
 
         catch (RuntimeException e) {
@@ -98,9 +98,9 @@ public class InputAvoidHidingCauseExceptionCheck
             //your code
             try {
             } catch (RuntimeException n) {
-                throw new RuntimeException(n); //
+                throw new RuntimeException("Context: " + myOwnException, n); //
             }
-            throw new RuntimeException(); // !!!!!
+            throw new RuntimeException("Context: " + myOwnException); // !!!!!
         }
 
         catch (IndexOutOfBoundsException e) { // nested: bad --> good            
@@ -109,7 +109,7 @@ public class InputAvoidHidingCauseExceptionCheck
             } catch (RuntimeException n) {
                 throw new RuntimeException(myOwnException); // !!!!
             }            
-            throw new RuntimeException(e); //
+            throw new RuntimeException("Context: " + myOwnException, e); //
         }
 
         catch (NullPointerException e) { // nested: IDENT.getMessage() situation 
@@ -120,13 +120,13 @@ public class InputAvoidHidingCauseExceptionCheck
                 try {
                 } catch (RuntimeException x) {
                     //your code
-                    throw new RuntimeException(x.getMessage(), e); // !!!!
+                    throw new RuntimeException(x.getMessage() + myOwnException, e); // !!!!
                 }
             } catch (java.lang.ArithmeticException x) {
                 //your code
-                throw new RuntimeException(e.getMessage(), x); //
+                throw new RuntimeException(e.getMessage() + myOwnException, x); //
             }
-            throw new RuntimeException(e.getMessage()); // !!!!!
+            throw new RuntimeException(e.getMessage() + myOwnException); // !!!!!
 
         }
         catch (java.lang.ArithmeticException e) { // tests situation #5
@@ -195,12 +195,12 @@ public class InputAvoidHidingCauseExceptionCheck
     {
         try {
         } catch (IndexOutOfBoundsException fakeException) {
-            throw new RuntimeException(this.fakeException);
+            throw new RuntimeException(this.storedException);
         }
 
         try {
         } catch (IndexOutOfBoundsException ee) {
-            throw new RuntimeException(exceptionWrapper(ee));
+            throw new RuntimeException("Context: " + this.storedException, exceptionWrapper(ee));
         }
 
         try {
@@ -231,7 +231,7 @@ public class InputAvoidHidingCauseExceptionCheck
         } catch (final ClassCastException e) {
             // e is not populated in throw block, should be reported an problem 
             // but it is probably to complicated to be detected by CheckStyle
-            throw new Exception() {
+            throw new Exception("Context: " + this.storedException) {
                 public boolean equals(Object o) {
                     try {
                     } catch (Exception e2) {

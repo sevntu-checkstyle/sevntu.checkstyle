@@ -64,7 +64,7 @@ public class InputRedundantReturnCheckTestNPE
 				}
 			} else {
 				targetProvider.concat(uri + output);
-				throw new IOException();
+				throw new IOException("No document written for uri: " + uri);
 			}
 		} catch (IOException e) {
 			response.concat("");
@@ -72,7 +72,7 @@ public class InputRedundantReturnCheckTestNPE
 		} catch (RuntimeException e) {
 			throw e;
 		} catch (Exception e) {
-			throw new IOException(e);
+			throw new IOException("Failed to output document for uri: " + uri, e);
 		} finally {
 			output.trim();
 		}
