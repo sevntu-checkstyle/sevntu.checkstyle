@@ -138,7 +138,7 @@ public class InputConfusingConditionCheck
         if (!a) {}
         else 
         {
-            throw new IOException();
+            throw new IOException("Unexpected state, a: " + a);
         }
         
         //null with in a if

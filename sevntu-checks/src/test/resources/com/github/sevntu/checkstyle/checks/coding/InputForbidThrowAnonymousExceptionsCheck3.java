@@ -9,7 +9,7 @@ public class InputForbidThrowAnonymousExceptionsCheck3 {
             //some code
             int k = 4;
         } catch (Exception e) {
-              throw new RuntimeException() { //anonymous exception declaration
+              throw new RuntimeException("exception: " + exception) { //anonymous exception declaration
                    //some code
               };
          } 

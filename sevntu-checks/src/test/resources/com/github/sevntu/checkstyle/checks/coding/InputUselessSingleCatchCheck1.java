@@ -10,8 +10,8 @@ public class InputUselessSingleCatchCheck1
 {
     protected InputUselessSingleCatchCheck1() throws Exception
     {        
-        try{
-            File f =new File("asd");
+        File f = new File("asd"); try{
+            f =new File("asd");
             FileReader w =new FileReader(f);
         }
         catch(FileNotFoundException e)
@@ -20,7 +20,7 @@ public class InputUselessSingleCatchCheck1
         }
         catch(IOException e)
         {
-            throw new Exception(e);
+            throw new Exception("Failed to read file: " + f, e);
         }
         catch(Exception e)
         {

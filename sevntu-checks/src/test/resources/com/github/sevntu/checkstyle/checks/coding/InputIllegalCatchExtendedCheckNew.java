@@ -28,7 +28,7 @@ public class InputIllegalCatchExtendedCheckNew
 
         catch (java.lang.Exception e) {
             //your code
-            throw new RuntimeException(e);
+            throw new RuntimeException("x: " + x, e);
         }
 
         catch (Throwable e) {
@@ -37,7 +37,7 @@ public class InputIllegalCatchExtendedCheckNew
                 while (x) {
                     do {
                         int k = Integer.numberOfLeadingZeros(100000);
-            throw new RuntimeException(e);
+            throw new RuntimeException("x: " + x, e);
                     } while (x);
                 }
             }

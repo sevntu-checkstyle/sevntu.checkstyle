@@ -1,22 +1,22 @@
 package com.github.sevntu.checkstyle.checks.coding;
 public class InputForbidThrowAnonymousExceptionsCheck {
 	public void anonymousEx() {
-		try {
+		int k = 4; try {
 			//some code
-		    int k = 4;
+		    k = 4;
 		} catch (Exception e) {
-		      throw new RuntimeException() { //anonymous exception declaration
+		      throw new RuntimeException("k: " + k) { //anonymous exception declaration
 		           //some code
 		      };
 		 } 
 	}
 	
 	public void notAnonEx() {
-		try {
+		Object o = null; try {
 			//some code
-		    Object o = null;
+		    o = null;
 		} catch (Exception e) {
-			throw new RuntimeException();
+			throw new RuntimeException("o: " + o);
 		}
 	}
 	

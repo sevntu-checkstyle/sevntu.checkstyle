@@ -53,7 +53,7 @@ public class InputRedundantReturnCheckFalsePositive
 			out.trim();
 			out.trim();
 		} catch (Exception ex) {
-			throw new Exception(ex);
+			throw new Exception("Failed to serve response: " + resp, ex);
 		}
 	}
 	

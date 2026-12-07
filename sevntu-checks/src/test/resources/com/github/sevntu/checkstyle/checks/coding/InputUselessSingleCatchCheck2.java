@@ -9,12 +9,12 @@ public class InputUselessSingleCatchCheck2
 {
     protected InputUselessSingleCatchCheck2() throws Exception
     {        
-        try {
-            File f =new File("asd");
+        File f = new File("asd"); try {
+            f =new File("asd");
             FileReader w =new FileReader(f);
         }
         catch(IOException e) {
-            throw new Exception(e);
+            throw new Exception("Failed to read file: " + f, e);
         }
     }
 }
