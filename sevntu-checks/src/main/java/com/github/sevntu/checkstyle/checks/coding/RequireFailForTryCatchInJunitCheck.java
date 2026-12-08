@@ -128,7 +128,8 @@ public class RequireFailForTryCatchInJunitCheck extends AbstractCheck {
         "org.junit.jupiter.api.Assertions#fail"));
 
     /**
-     * Lookup map to determine which methods were imported based on a import.<br>
+     * Lookup map to determine which methods were imported based on a import.
+     * <br>
      * <br>
      * <b>Key:</b> FQ name of assertion class<br>
      * <b>Value:</b> List of fail method names prefixed by simple class name<br>
@@ -150,7 +151,8 @@ public class RequireFailForTryCatchInJunitCheck extends AbstractCheck {
         new HashMap<>();
 
     /**
-     * Lookup map to determine which methods were imported based on a static import.<br>
+     * Lookup map to determine which methods were imported based on a static import.
+     * <br>
      * <br>
      * <b>Key:</b> static import value<br>
      * <b>Value:</b> List of method names<br>
