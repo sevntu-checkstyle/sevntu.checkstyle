@@ -18,7 +18,8 @@ public class InputAvoidHidingCauseExceptionCheck2
                 ErrorObject errorCode = new ErrorObject(
                         ErrorCodes.ERROR_CODE_BAD_FORMAT, newString);
                 throw new DataTypeConversionException(
-                        "Could not be converted to String: " + newString, e); //// INCORRECT WARNING HERE!!
+                        "Could not be converted to String: " + newString,
+                        e); //// INCORRECT WARNING HERE!!
             }
         }
         return convertType(super.toString());
