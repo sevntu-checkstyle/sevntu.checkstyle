@@ -23,7 +23,7 @@ eclipse-cs)
   cd .ci-temp/eclipse-cs/
   echo "Eclipse-cs tag: "$ECLIPSECS_TAG_NAME
   git checkout $ECLIPSECS_TAG_NAME
-  mvn -e --no-transfer-progress install
+  mvn -e --no-transfer-progress install -Dcheckstyle.skip=true
   cd ../../
   ECLIPSECS_P2_REPO="file:$(pwd)/.ci-temp/eclipse-cs/net.sf.eclipsecs-updatesite/target/repository"
   cd eclipsecs-sevntu-plugin

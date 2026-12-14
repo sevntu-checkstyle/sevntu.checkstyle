@@ -26,9 +26,9 @@
   </licenses>
 
   <properties>
-    <eclipsecs.version>14.1.0-SNAPSHOT</eclipsecs.version>
+    <eclipsecs.version>14.2.0-SNAPSHOT</eclipsecs.version>
     <!-- verify time version -->
-    <checkstyle.version>14.1.0</checkstyle.version>
+    <checkstyle.version>14.2.0</checkstyle.version>
     <checkstyle.configLocation>https://raw.githubusercontent.com/checkstyle/checkstyle/checkstyle-${checkstyle.version}/config/checkstyle-checks.xml</checkstyle.configLocation>
     <checkstyle.header>https://raw.githubusercontent.com/checkstyle/checkstyle/master/config/java.header</checkstyle.header>
     <checkstyle.regexp.header>https://raw.githubusercontent.com/checkstyle/checkstyle/master/config/java-regexp.header</checkstyle.regexp.header>

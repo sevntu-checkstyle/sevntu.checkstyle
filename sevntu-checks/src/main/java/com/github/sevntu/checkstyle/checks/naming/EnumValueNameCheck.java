@@ -58,10 +58,15 @@ public class EnumValueNameCheck extends AbstractNameCheck {
             "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$";
 
     /**
+     * Message key for invalid pattern violation.
+     */
+    public static final String MSG_INVALID_PATTERN = "name.invalidPattern";
+
+    /**
      * Creates a new {@code EnumValueNameCheck} instance.
      */
     public EnumValueNameCheck() {
-        super(DEFAULT_PATTERN);
+        super(DEFAULT_PATTERN, MSG_INVALID_PATTERN);
     }
 
     @Override
