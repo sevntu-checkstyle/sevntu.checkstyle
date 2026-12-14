@@ -52,9 +52,14 @@ import com.puppycrawl.tools.checkstyle.checks.naming.AbstractNameCheck;
  */
 public class InterfaceTypeParameterNameCheck extends AbstractNameCheck {
 
+    /**
+     * Message key for invalid pattern violation.
+     */
+    public static final String MSG_INVALID_PATTERN = "name.invalidPattern";
+
     /** Creates a new {@code InterfaceTypeParameterNameCheck} instance. */
     public InterfaceTypeParameterNameCheck() {
-        super("^[A-Z]$");
+        super("^[A-Z]$", MSG_INVALID_PATTERN);
     }
 
     @Override
