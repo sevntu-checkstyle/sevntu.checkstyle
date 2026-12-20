@@ -25,7 +25,6 @@ import org.sonar.api.server.rule.RulesDefinitionXmlLoader;
 /**
  * Sonar rules definition for Checkstyle Sevntu extensions.
  *
- * @author rdiachenko
  */
 public final class CheckstyleExtensionRulesDefinition implements RulesDefinition {
 
@@ -78,4 +77,5 @@ public final class CheckstyleExtensionRulesDefinition implements RulesDefinition
 
         repository.done();
     }
+
 }

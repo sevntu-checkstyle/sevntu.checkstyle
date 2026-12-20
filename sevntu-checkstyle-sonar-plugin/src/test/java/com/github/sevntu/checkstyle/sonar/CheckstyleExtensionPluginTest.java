@@ -30,4 +30,5 @@ public class CheckstyleExtensionPluginTest {
         Assert.assertEquals("Incorrect number of plugin extensions",
             1, plugin.getExtensions().size());
     }
+
 }
