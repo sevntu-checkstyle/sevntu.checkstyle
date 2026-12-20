@@ -29,6 +29,9 @@ eclipse-cs)
   cd eclipsecs-sevntu-plugin
   mvn -e --no-transfer-progress verify -Declipsecs.p2repo.url="$ECLIPSECS_P2_REPO"
   mvn -e --no-transfer-progress javadoc:javadoc -Declipsecs.p2repo.url="$ECLIPSECS_P2_REPO"
+  cd ../
+  mvn -e --no-transfer-progress clean install \
+    -f eclipse-pom.xml -Declipsecs.p2repo.url="$ECLIPSECS_P2_REPO"
   ;;
 
 idea-extension)
