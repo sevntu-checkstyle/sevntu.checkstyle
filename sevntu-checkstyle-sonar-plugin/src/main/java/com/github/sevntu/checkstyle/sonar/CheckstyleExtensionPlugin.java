@@ -27,9 +27,13 @@ import org.sonar.api.SonarPlugin;
 /**
  * Sonar Plugin with {@link CheckstyleExtensionRulesDefinition} extension.
  *
- * @author rdiachenko
  */
 public final class CheckstyleExtensionPlugin extends SonarPlugin {
+
+    /** Default contructor. */
+    public CheckstyleExtensionPlugin() {
+        // no code
+    }
 
     @Override
     public List<?> getExtensions() {

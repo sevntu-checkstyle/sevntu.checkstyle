@@ -9,4 +9,6 @@
 
     <!-- Tone down the checking for test code -->
     <suppress checks="Javadoc" files=".*[\\/]src[\\/]test[\\/]"/>
+    <!-- MissingCtor only matters for production code (src/main/java) which generates Javadoc -->
+    <suppress checks="MissingCtor" files=".*/src/test/.*\.java"/>
 </suppressions>
