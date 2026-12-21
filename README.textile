@@ -19,6 +19,7 @@ Additional(non-standard) checks for Checkstyle that are compiled as:
 h3. Compatibility Matrix
 
 | Sevntu Plugin | Checkstyle | Jdk |
+| 1.45.0        | 14.2.0     | 21  |
 | 1.44.1        | 10.4       | 11  |
 | 1.44.0        | 10.4       | 11  |
 | 1.43.0        | 10.4       | 11  |
