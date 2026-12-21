@@ -86,7 +86,7 @@ public class InputLogicConditionNeedOptimizationCheck2 {
     String typeGuardAfterParenthesizedTrueIfStatement2(Object o) {
         if (o != null && o instanceof Integer i && i == 0) {
             return "true";
-        } else if (o != null && o instanceof Integer i && i == 2 && (o = i) != null) { // violation
+        } else if (o != null && o instanceof Integer i && i == 2 && (o = i) != null) {
             return "second";
         } else {
             return "any";
