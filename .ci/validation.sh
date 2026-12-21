@@ -15,6 +15,9 @@ eclipse-cs)
                            | sed -E "s/<(\w|\.|\/)*>//g" \
                            | tr -d '[:space:]' \
                            | sed "s/-SNAPSHOT//")
+  # due to cycle dependency with eclipse-cs we should use unreleased sha
+  # this override should be removed after eclipse-cs do tag with latest version of sevntu
+  ECLIPSECS_TAG_NAME="ce3c939867fa6904388db48863d63701749a5642"
   cd ../
   cd sevntu-checks
   mvn -e --no-transfer-progress clean install -Pno-validations
