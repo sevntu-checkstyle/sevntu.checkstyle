@@ -25,6 +25,16 @@
     </license>
   </licenses>
 
+  <developers>
+    <developer>
+      <id>romani</id>
+      <name>Roman Ivanov</name>
+      <roles>
+        <role>project admin, lead developer</role>
+      </roles>
+    </developer>
+  </developers>
+
   <properties>
     <eclipsecs.version>14.2.0-SNAPSHOT</eclipsecs.version>
     <!-- verify time version -->

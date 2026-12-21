@@ -22,4 +22,14 @@
     </license>
   </licenses>
 
+  <developers>
+    <developer>
+      <id>romani</id>
+      <name>Roman Ivanov</name>
+      <roles>
+        <role>project admin, lead developer</role>
+      </roles>
+    </developer>
+  </developers>
+
 </project>
