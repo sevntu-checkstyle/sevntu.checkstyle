@@ -19,6 +19,11 @@
 
 package com.github.sevntu.checkstyle.checks.coding;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
@@ -95,7 +100,63 @@ public class LogicConditionNeedOptimizationCheck extends AbstractCheck {
             result = !branchContains(operands, 2, TokenTypes.METHOD_CALL)
                 && !branchContains(operands, 2, TokenTypes.LITERAL_INSTANCEOF)
                 && (firstInstanceOf
-                        || branchContains(operands, 1, TokenTypes.METHOD_CALL));
+                        || branchContains(operands, 1, TokenTypes.METHOD_CALL))
+                && !isPatternVariableUsed(operands);
+        }
+
+        return result;
+    }
+
+    /**
+     * Checks if the 2nd operand uses a pattern variable that is declared in the 1st operand.
+     * Such operands can not be swapped, the code would not compile.
+     *
+     * @param operands the list operands in order of start and stop
+     * @return true if the 2nd operand uses a pattern variable of the 1st operand.
+     */
+    private static boolean isPatternVariableUsed(DetailAST... operands) {
+        final Set<String> patternVariables = new HashSet<>();
+        for (DetailAST definition : getTokens(operands[0], operands[1],
+                TokenTypes.PATTERN_VARIABLE_DEF)) {
+            patternVariables.add(definition.findFirstToken(TokenTypes.IDENT).getText());
+        }
+
+        boolean result = false;
+        for (DetailAST ident : getTokens(operands[2], operands[THIRD_POSITION],
+                TokenTypes.IDENT)) {
+            // name after the dot is a member of other object, not a variable
+            final boolean isMember = ident.getParent().getType() == TokenTypes.DOT
+                    && ident.getPreviousSibling() != null;
+            if (!isMember && patternVariables.contains(ident.getText())) {
+                result = true;
+                break;
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Collects all tokens of the provided type from the node range.
+     *
+     * @param start the token to start with (inclusive)
+     * @param end the token to end with (inclusive)
+     * @param type a TokenType
+     * @return tokens of type {@code type}.
+     */
+    private static List<DetailAST> getTokens(DetailAST start, DetailAST end, int type) {
+        final List<DetailAST> result = new ArrayList<>();
+        final DetailAST stop = end.getNextSibling();
+        DetailAST current = start;
+
+        while (current != stop) {
+            if (current.getType() == type) {
+                result.add(current);
+            }
+            if (current.hasChildren()) {
+                result.addAll(getTokens(current.getFirstChild(), current.getLastChild(), type));
+            }
+            current = current.getNextSibling();
         }
 
         return result;

@@ -71,22 +71,24 @@ public class LogicConditionNeedOptimizationCheckTest extends AbstractModuleTestS
         final DefaultConfiguration checkConfig =
                 createModuleConfig(LogicConditionNeedOptimizationCheck.class);
         final String[] expected = {
-            "41:49: Condition with && at line 41 position 48 need optimization. "
-                + "All method calls are advised to move to end of logic expression.",
-            "43:56: Condition with && at line 43 position 55 need optimization. "
-                + "All method calls are advised to move to end of logic expression.",
-            "43:66: Condition with && at line 43 position 65 need optimization. "
-                + "All method calls are advised to move to end of logic expression.",
-            "87:49: Condition with && at line 87 position 48 need optimization. "
-                + "All method calls are advised to move to end of logic expression.",
-            "89:56: Condition with && at line 89 position 55 need optimization. "
-                + "All method calls are advised to move to end of logic expression.",
-            "89:66: Condition with && at line 89 position 65 need optimization. "
-                + "All method calls are advised to move to end of logic expression.",
             "112:24: Condition with && at line 112 position 23 need optimization. "
                 + "All method calls are advised to move to end of logic expression.",
         };
         verify(checkConfig, getNonCompilablePath("InputLogicConditionNeedOptimizationCheck2.java"),
+                expected);
+    }
+
+    @Test
+    public void testPatternVariableUsage() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(LogicConditionNeedOptimizationCheck.class);
+        final String[] expected = {
+            "27:17: " + getCheckMessage(MSG_KEY, "&&", 27, 16),
+            "38:43: " + getCheckMessage(MSG_KEY, "&&", 38, 42),
+            "46:43: " + getCheckMessage(MSG_KEY, "&&", 46, 42),
+            "54:37: " + getCheckMessage(MSG_KEY, "&&", 54, 36),
+        };
+        verify(checkConfig, getNonCompilablePath("InputLogicConditionNeedOptimizationCheck3.java"),
                 expected);
     }
 
