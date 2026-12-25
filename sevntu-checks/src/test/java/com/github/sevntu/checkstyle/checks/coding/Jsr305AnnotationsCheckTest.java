@@ -388,8 +388,8 @@ public class Jsr305AnnotationsCheckTest extends AbstractModuleTestSupport {
             Assertions.fail("Exception expected.");
         }
         catch (final InvocationTargetException exc) {
-            Assertions.assertTrue(
-                    exc.getCause().getClass().equals(IllegalArgumentException.class),
+            Assertions.assertEquals(
+                    exc.getCause().getClass(), IllegalArgumentException.class,
                     "IllegalArgumentException expected from 'handleDefinition'");
         }
     }

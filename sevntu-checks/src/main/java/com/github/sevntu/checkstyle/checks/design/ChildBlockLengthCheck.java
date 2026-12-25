@@ -128,7 +128,7 @@ public class ChildBlockLengthCheck extends AbstractCheck {
     public int[] getDefaultTokens() {
         final int[] result;
         if (blockTypes == null) {
-            result = null;
+            result = new int[0];
         }
         else {
             result = Arrays.copyOf(blockTypes, blockTypes.length);
