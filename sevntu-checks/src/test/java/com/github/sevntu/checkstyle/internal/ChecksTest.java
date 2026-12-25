@@ -181,7 +181,7 @@ public final class ChecksTest {
 
         final NodeList ruleGroups = document.getElementsByTagName("rule-group-metadata");
 
-        Assertions.assertTrue(ruleGroups.getLength() == 1,
+        Assertions.assertEquals(1, ruleGroups.getLength(),
                 pkg + " checkstyle-metadata.xml must contain only one rule group");
 
         for (int position = 0; position < ruleGroups.getLength(); position++) {

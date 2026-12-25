@@ -49,10 +49,6 @@
     <exclude name="JUnitUseExpected"/>
     <!-- will be addressed in https://github.com/checkstyle/checkstyle/projects/5 -->
     <exclude name="NonThreadSafeSingleton"/>
-    <!-- Clashes with CommentDefaultAccessModifier. We do not like package and protected
-      visibility, they are HACK in design and illusion of protection of method from outside.
-      Keeping them public is ok. -->
-    <exclude name="JUnit5TestShouldBePackagePrivate"/>
 
     <!-- until https://github.com/sevntu-checkstyle/sevntu.checkstyle/issues/1048 -->
     <exclude name="AvoidLiteralsInIfCondition"/>
@@ -67,6 +63,10 @@
     <exclude name="UseEnumCollections"/>
     <exclude name="UselessParentheses"/>
     <exclude name="UnitTestAssertionsShouldIncludeMessage"/>
+    <!-- We have many tests where conditional assertions are intentional.
+     Extracting this part into a helper method would only move the control flow outside
+     the test method without making the test easier to understand. -->
+    <exclude name="ControlFlowInTest" />
   </rule>
 
   <rule ref="category/java/design.xml/NcssCount">

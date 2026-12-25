@@ -13,6 +13,10 @@
     <exclude name="GuardLogStatement"/>
     <!-- too much false-positives from 6.18.0 -->
     <exclude name="UnusedPrivateMethod"/>
+    <!-- Clashes with CommentDefaultAccessModifier. We do not like package and protected
+         visibility, they are HACK in design and illusion of protection of method from outside.
+         Keeping them public is ok. -->
+    <exclude name="JUnitJupiterTestShouldBePackagePrivate" />
   </rule>
   <rule ref="category/java/bestpractices.xml/SystemPrintln">
     <properties>
@@ -46,6 +50,8 @@
     <exclude name="OnlyOneReturn"/>
     <!-- We use CheckstyleCustomShortVariable, to control the length and skip Override methods. -->
     <exclude name="ShortVariable"/>
+    <!-- we prefer declare right before usage -->
+    <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock" />
   </rule>
   <rule ref="category/java/codestyle.xml/ClassNamingConventions">
     <properties>
@@ -119,6 +125,14 @@
     <exclude name="NcssCount"/>
     <exclude name="AvoidDeeplyNestedIfStmts"/>
     <exclude name="SwitchDensity"/>
+  </rule>
+
+  <rule ref="category/java/design.xml/ProtectedMemberInFinalClass">
+    <properties>
+      <!-- no good reason, just temp suppression to allow pmd version bump -->
+      <property name="violationSuppressXPath"
+                value="./ancestor::ClassDeclaration[ancestor::ClassDeclaration[@SimpleName='Jsr305AnnotationsCheck']]" />
+    </properties>
   </rule>
 
   <rule ref="category/java/multithreading.xml">

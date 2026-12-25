@@ -195,7 +195,7 @@ public final class IllegalCatchExtendedCheck extends AbstractCheck {
      *            ident to check.
      * @return true if given ident is illegal.
      */
-    protected boolean isIllegalClassName(final String ident) {
+    private boolean isIllegalClassName(final String ident) {
         return illegalClassNames.contains(ident);
     }
 
