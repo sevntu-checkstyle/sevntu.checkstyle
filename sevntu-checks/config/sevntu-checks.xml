@@ -164,6 +164,10 @@
     <module name="com.github.sevntu.checkstyle.checks.coding.UselessSingleCatchCheck"/>
     <module
       name="com.github.sevntu.checkstyle.checks.coding.WhitespaceBeforeArrayInitializerCheck"/>
+    <module name="com.github.sevntu.checkstyle.checks.coding.ChainedMethodCallWrapCheck">
+      <property name="identifierPattern" value="^assert.*"/>
+      <property name="maxCallsInSingleLine" value="2"/>
+    </module>
     <module name="com.github.sevntu.checkstyle.checks.coding.MoveVariableInsideIfCheck" />
     <module name="com.github.sevntu.checkstyle.checks.coding.RequireFailForTryCatchInJunitCheck" />
     <module name="com.github.sevntu.checkstyle.checks.coding.PreferMethodReferenceCheck">

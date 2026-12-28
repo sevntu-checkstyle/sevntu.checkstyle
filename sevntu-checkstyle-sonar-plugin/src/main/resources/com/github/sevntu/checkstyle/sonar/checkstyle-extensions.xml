@@ -914,6 +914,27 @@
   </rule>
 
   <rule>
+    <key>com.github.sevntu.checkstyle.checks.coding.ChainedMethodCallWrapCheck</key>
+    <name>Chained Method Call Wrap</name>
+    <tag>coding</tag>
+    <description>Checks whether chained method calls selected by identifierPattern are wrapped onto the subsequent lines.</description>
+    <configKey>Checker/TreeWalker/com.github.sevntu.checkstyle.checks.coding.ChainedMethodCallWrapCheck</configKey>
+
+    <param key="identifierPattern" type="REGULAR_EXPRESSION">
+      <defaultValue>^$</defaultValue>
+      <description>Specify method calls to be checked. The pattern must match the whole identifier of the chain: the names in the chain joined with dots, for example assertThat.isNotNull.isEqualTo. By default, identifierPattern matches nothing, so no method calls are checked.</description>
+    </param>
+    <param key="maxCallsInMultiLine" type="INTEGER">
+      <defaultValue>1</defaultValue>
+      <description>Specify maximum number of method calls per lines if we are wrapping the method calls. If all the method calls span over a single line then this property has no effect.</description>
+    </param>
+    <param key="maxCallsInSingleLine" type="INTEGER">
+      <defaultValue>1</defaultValue>
+      <description>Specify maximum number of method calls if all chained method calls span over a single line. If chained method calls span over multiple lines then this property has no effect.</description>
+    </param>
+  </rule>
+
+  <rule>
     <key>com.github.sevntu.checkstyle.checks.design.InnerClassCheck</key>
     <name>Inner Class</name>
     <tag>design</tag>
