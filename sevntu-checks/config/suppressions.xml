@@ -59,4 +59,12 @@
     <suppress checks="PreferCodeOrSnippetJavadocInlineTag"
           files=".*"
           message="Use snippet inline tag instead of.*"/>
+
+    <!-- config values, class name lists, regexp and messages split for line length,
+         a text block does not help -->
+    <suppress id="textBlockForStringLiteralConcatenation" files="[\\/]CustomDeclarationOrderCheck\.java"/>
+    <suppress id="textBlockForStringLiteralConcatenation" files="[\\/]CustomDeclarationOrderCheckTest\.java"/>
+    <suppress id="textBlockForStringLiteralConcatenation" files="[\\/]NoNullForCollectionReturnCheck\.java"/>
+    <suppress id="textBlockForStringLiteralConcatenation" files="[\\/]EmptyPublicCtorInClassCheckTest\.java"/>
+    <suppress id="textBlockForStringLiteralConcatenation" files="[\\/]UniformEnumConstantNameCheckTest\.java"/>
 </suppressions>
