@@ -68,10 +68,11 @@ public final class SevntuUtil {
         while (toVisitAst == null) {
             toVisitAst = currentNode.getNextSibling();
             if (toVisitAst == null) {
-                if (currentNode.getParent().equals(subTreeRoot)) {
+                final DetailAST parent = currentNode.getParent();
+                if (parent == null || parent.equals(subTreeRoot)) {
                     break;
                 }
-                currentNode = currentNode.getParent();
+                currentNode = parent;
             }
         }
         return toVisitAst;
