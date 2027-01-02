@@ -148,6 +148,18 @@ public class RedundantReturnCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testLocalTypeAsLastStatementInCatch()
+            throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(RedundantReturnCheck.class);
+
+        final String[] expected = {
+            "54:21: " + getCheckMessage(MSG_KEY),
+        };
+
+        verify(checkConfig, getPath("InputRedundantReturnCheckLocalTypeInCatch.java"), expected);
+    }
+
+    @Test
     public void testUnsupportedNode() {
         final DetailAstImpl sync = new DetailAstImpl();
         sync.setType(TokenTypes.LITERAL_SYNCHRONIZED);
