@@ -22,6 +22,9 @@
   <!-- Eclipse maintains this file and will be modified on deployment -->
   <suppress id="lineLength" files="eclipsecs-sevntu-plugin-feature[\\/]feature.xml"/>
 
+  <!-- input copied unchanged from checkstyle PR #11231, long class name -->
+  <suppress id="lineLength" files="InputChainedMethodCallWrapCheckGeneric.java"/>
+
   <!-- other images that do not support newer curl commands until
        https://github.com/checkstyle/checkstyle/issues/12451 -->
   <suppress id="properCurlCommand" files="bump-cs-version\.yml"/>

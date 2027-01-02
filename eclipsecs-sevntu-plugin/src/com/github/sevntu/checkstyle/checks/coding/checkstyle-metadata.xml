@@ -553,6 +553,24 @@
       <message-key key="whitespace.before.array.initializer"/>
     </rule-metadata>
 
+    <rule-metadata name="%ChainedMethodCallWrapCheck.name" internal-name="ChainedMethodCallWrapCheck" parent="TreeWalker">
+      <alternative-name internal-name="com.github.sevntu.checkstyle.checks.coding.ChainedMethodCallWrapCheck"/>
+      <description>%ChainedMethodCallWrapCheck.desc</description>
+
+      <property-metadata name="identifierPattern" datatype="Regex" default-value="^$">
+        <description>%ChainedMethodCallWrapCheck.identifierPattern</description>
+      </property-metadata>
+      <property-metadata name="maxCallsInMultiLine" datatype="Integer" default-value="1">
+        <description>%ChainedMethodCallWrapCheck.maxCallsInMultiLine</description>
+      </property-metadata>
+      <property-metadata name="maxCallsInSingleLine" datatype="Integer" default-value="1">
+        <description>%ChainedMethodCallWrapCheck.maxCallsInSingleLine</description>
+      </property-metadata>
+
+      <message-key key="too.many.single.line"/>
+      <message-key key="wrap.method.call"/>
+    </rule-metadata>
+
     <rule-metadata name="%MoveVariableInsideIfCheck.name" internal-name="MoveVariableInsideIfCheck" parent="TreeWalker">
       <alternative-name internal-name="com.github.sevntu.checkstyle.checks.coding.MoveVariableInsideIfCheck"/>
       <description>%MoveVariableInsideIfCheck.desc</description>
